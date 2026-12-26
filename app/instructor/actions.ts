@@ -360,9 +360,11 @@ export async function generateBatch(assessmentId: number, input: GenerateInput):
     throw error;
   }
 
+  // Never save more than was asked for, even if the AI sends extra.
+  const wanted = questions.slice(0, count);
   const saved = await changeDraft(assessmentId, async (client) => {
     const topicRowId = await topicId(client, assessment.course_id, topic);
-    for (const q of questions) {
+    for (const q of wanted) {
       await client.query(
         `INSERT INTO questions (assessment_id, topic_id, text, options, correct_option, explanation,
                                 difficulty, source, is_approved)
@@ -373,5 +375,5 @@ export async function generateBatch(assessmentId: number, input: GenerateInput):
   });
   if (!saved) return fail(LOCKED);
   refresh();
-  return { added: questions.length };
+  return { added: wanted.length };
 }

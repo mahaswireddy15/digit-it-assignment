@@ -14,6 +14,8 @@ type Props = {
   backHref: string;
   topics: string[];
   materials: { id: number; title: string; topic: string }[];
+  /** Questions already in the draft. New ones are added after them. */
+  existing: number;
 };
 
 type Progress = { added: number; total: number };
@@ -22,16 +24,21 @@ type Progress = { added: number; total: number };
  * Generates up to MAX_QUESTIONS questions in batches of BATCH_SIZE. Each batch is one
  * request, and is saved as soon as it arrives, so stopping part-way keeps what was made.
  */
-export default function GenerateForm({ assessmentId, backHref, topics, materials }: Props) {
+export default function GenerateForm({ assessmentId, backHref, topics, materials, existing }: Props) {
   const router = useRouter();
   const [running, setRunning] = useState(false);
   const [stopping, setStopping] = useState(false);
   const [progress, setProgress] = useState<Progress>({ added: 0, total: 0 });
   const [problem, setProblem] = useState("");
   const stopRequested = useRef(false);
+  // A ref, not state: a second Enter before the re-render must not start another run.
+  const busy = useRef(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Pressing Enter in the count box submits the form again. Ignore that while a run is going.
+    if (busy.current) return;
+    busy.current = true;
     const form = new FormData(event.currentTarget);
     const total = Number(form.get("count"));
     if (!Number.isInteger(total) || total < 1 || total > MAX_QUESTIONS) {
@@ -69,6 +76,7 @@ export default function GenerateForm({ assessmentId, backHref, topics, materials
       setProgress({ added: Math.min(added, total), total });
     }
 
+    busy.current = false;
     setRunning(false);
     setStopping(false);
     if (error) {
@@ -88,6 +96,11 @@ export default function GenerateForm({ assessmentId, backHref, topics, materials
   return (
     <form onSubmit={onSubmit} className={styles.form}>
       {problem && <p role="alert" className={styles.error}>{problem}</p>}
+      {existing > 0 && (
+        <p className={styles.warning}>
+          This draft already has {existing} question{existing === 1 ? "" : "s"}. The new ones are added after them, so check the total on the assessment page afterwards.
+        </p>
+      )}
 
       <TopicField topics={topics} value="" />
       <div className={styles.fieldRow}>

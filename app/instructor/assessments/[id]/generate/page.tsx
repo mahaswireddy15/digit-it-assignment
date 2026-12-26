@@ -21,6 +21,11 @@ export default async function GeneratePage({ params }: { params: Promise<{ id: s
     [assessment.course_id],
   );
 
+  const { rows: [{ n: existing }] } = await db.query(
+    "SELECT count(*)::int AS n FROM questions WHERE assessment_id = $1",
+    [assessment.id],
+  );
+
   return (
     <>
       <Link href={back} className={styles.back}>{assessment.title}</Link>
@@ -37,6 +42,7 @@ export default async function GeneratePage({ params }: { params: Promise<{ id: s
         backHref={back}
         topics={await topicNames(assessment.course_id)}
         materials={materials}
+        existing={existing}
       />
     </>
   );
