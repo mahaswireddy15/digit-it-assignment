@@ -278,6 +278,17 @@ export async function deleteQuestion(assessmentId: number, id: number) {
   redirect(noticeHref(`/instructor/assessments/${assessmentId}`, "question-deleted"));
 }
 
+/** Approves every AI question still waiting in this draft, in one step. */
+export async function approveAllQuestions(assessmentId: number) {
+  await changeDraft(assessmentId, (client) =>
+    client.query("UPDATE questions SET is_approved = TRUE WHERE assessment_id = $1 AND is_approved = FALSE", [
+      assessmentId,
+    ]),
+  );
+  refresh();
+  redirect(noticeHref(`/instructor/assessments/${assessmentId}`, "questions-approved"));
+}
+
 /** Marks an AI question as checked by the instructor. */
 export async function approveQuestion(assessmentId: number, id: number) {
   await changeDraft(assessmentId, (client) =>

@@ -6,6 +6,7 @@ import { finishExpired } from "@/lib/attempts";
 import { db } from "@/lib/db";
 import { getOwnAssessment, publishProblems } from "@/lib/instructor";
 import {
+  approveAllQuestions,
   approveQuestion,
   deleteAssessment,
   deleteQuestion,
@@ -53,6 +54,7 @@ export default async function AssessmentPage({
   const running = started.filter((s) => !s.submitted_at);
   const total = questions.reduce((sum, q) => sum + q.marks, 0);
 
+  const pending = questions.filter((q) => !q.is_approved).length;
   return (
     <>
       <Link href={`/instructor/courses/${assessment.course_id}`} className={styles.back}>
@@ -60,7 +62,7 @@ export default async function AssessmentPage({
       </Link>
       {Number.isInteger(added) && added > 0 && (
         <p role="status" className={styles.success}>
-          {added} AI question{added === 1 ? "" : "s"} added. They are unapproved: review each one before you publish.
+          {added} AI question{added === 1 ? "" : "s"} added. Check them, then approve them all at once or one by one before you publish.
         </p>
       )}
       <div className={styles.pageHead}>
@@ -213,6 +215,13 @@ export default async function AssessmentPage({
           </h2>
           {isDraft && (
             <div className={styles.actions}>
+              {pending > 0 && (
+                <form action={approveAllQuestions.bind(null, assessment.id)}>
+                  <SubmitButton className={styles.primary}>
+                    Approve all {pending} AI question{pending === 1 ? "" : "s"}
+                  </SubmitButton>
+                </form>
+              )}
               <Link href={`/instructor/assessments/${assessment.id}/generate`} className={styles.secondary}>
                 Generate with AI
               </Link>

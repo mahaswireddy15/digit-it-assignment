@@ -24,6 +24,7 @@ export const NOTICES = {
   "assessment-deleted": { type: "success", text: "The assessment was deleted." },
   "question-saved": { type: "success", text: "The question was saved." },
   "question-deleted": { type: "success", text: "The question was deleted." },
+  "questions-approved": { type: "success", text: "All AI questions in this assessment are approved." },
   "question-approved": { type: "success", text: "The question is approved and will be included when the assessment is published." },
   "project-deleted": { type: "success", text: "The project was deleted." },
   "project-not-deleted": { type: "error", text: "The project was not deleted, because students have already submitted work for it." },
