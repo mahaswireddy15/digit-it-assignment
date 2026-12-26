@@ -5,6 +5,7 @@ import type { User } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/roles";
 import MobileMenu from "./MobileMenu";
 import Notice from "./Notice";
+import ThemeToggle from "./ThemeToggle";
 import NavLinks, { type NavItem } from "./NavLinks";
 import styles from "./ui.module.css";
 
@@ -29,6 +30,7 @@ export default function AppShell(props: { user: User; nav: NavItem[]; children: 
                 <small>{ROLE_LABEL[props.user.role]}</small>
               </span>
             </Link>
+            <ThemeToggle />
             <form action={logout}>
               <button type="submit" className={styles.accountSignOut}>Sign out</button>
             </form>
@@ -37,6 +39,11 @@ export default function AppShell(props: { user: User; nav: NavItem[]; children: 
       </aside>
       <div className={styles.content}>
         <main className={styles.main}>
+          <form action="/search" role="search" className={styles.siteSearch}>
+            <label htmlFor="site-search" className={styles.srOnly}>Search the site</label>
+            <input id="site-search" name="q" type="search" maxLength={100} />
+            <button type="submit" className={styles.primary}>Search</button>
+          </form>
           <Suspense fallback={null}>
             <Notice />
           </Suspense>
