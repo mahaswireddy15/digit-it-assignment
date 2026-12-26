@@ -3,8 +3,8 @@
   --muted: #56616e;
   --line: #d9dee4;
   --control: #87919c;
-  --accent: #1f4fbf;
-  --accent-dark: #173c93;
+  --accent: #1e7a4c;
+  --accent-dark: #155c39;
   /* Surfaces, used everywhere a background is needed. Dark mode swaps these below. */
   --surface: #ffffff;
   --page: #f2f4f7;
@@ -34,6 +34,10 @@
   --ok-bg: #1a3328;
   --warn-bg: #3a3014;
   color-scheme: dark;
+}
+[data-theme="dark"] {
+  --accent: #3fae78;
+  --accent-dark: #2f8f60;
 }
 [data-theme="dark"] [data-role="instructor"] { --accent: #2a9d82; --accent-dark: #207f69; }
 [data-theme="dark"] [data-role="admin"] { --accent: #4d5b78; --accent-dark: #3c4861; }

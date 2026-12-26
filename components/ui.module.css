@@ -509,3 +509,11 @@ a.stat:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1); transform: translateY(
 .welcome { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); }
 
 .brandRow { color: #fff; text-decoration: none; }
+
+/* Welcome panel: the same drawn leaves, softer */
+.welcome {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 600 400%27%3E%3Cpath fill=%27rgba(255,255,255,0.10)%27 d=%27M0 300C120 220 240 260 360 230S560 200 600 240V400H0Z%27/%3E%3Cpath fill=%27rgba(255,255,255,0.14)%27 d=%27M0 350C140 290 300 330 420 300S560 300 600 320V400H0Z%27/%3E%3Cpath fill=%27rgba(255,255,255,0.20)%27 d=%27M430 90C470 40 540 40 560 70C520 120 470 130 430 90Z%27/%3E%3Cpath fill=%27rgba(255,255,255,0.16)%27 d=%27M90 150C120 110 170 105 190 120C160 165 115 175 90 150Z%27/%3E%3C/svg%3E"), linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  background-size: 360px auto, auto;
+  background-position: right -60px bottom -40px, center;
+  background-repeat: no-repeat, no-repeat;
+}
