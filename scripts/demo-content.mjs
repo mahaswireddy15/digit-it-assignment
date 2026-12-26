@@ -21,7 +21,7 @@ export const demoContent = {
         title: "Python Basics Quiz",
         released: true,
         results: {
-          student: [1, 2, 0, 0, 1, 1],
+          mahaswi: [1, 2, 0, 0, 1, 1],
           saikiran: [1, 2, 1, 3, 1, 0],
           anusha: [1, 0, 1, 3, 1, 3],
           harsha: [0, 2, 0, 3, 0, null],
@@ -83,7 +83,7 @@ export const demoContent = {
         title: "SQL and Design Check",
         released: true,
         results: {
-          student: [1, 1, 2, 0, 0, 1],
+          mahaswi: [1, 1, 2, 0, 0, 1],
           saikiran: [1, 1, 2, 3, 1, 1],
           anusha: [0, 0, 2, 0, 1, 2],
           harika: [1, 1, 0, 3, 1, 2],
@@ -186,7 +186,7 @@ export const demoContent = {
       {
         title: "Web Basics Quiz",
         released: true,
-        results: { student: [2, 1, 0, 1, 3, 0], anusha: [2, 0, 0, 2, 3, 1], harika: [2, 1, 1, 1, 3, 0] },
+        results: { mahaswi: [2, 1, 0, 1, 3, 0], anusha: [2, 0, 0, 2, 3, 1], harika: [2, 1, 1, 1, 3, 0] },
         instructions: "Answer every question. Each question has one correct option.",
         duration: 15,
         passMarks: 3,
@@ -373,7 +373,7 @@ export const demoProjects = [
     dueInDays: -2,
     maxMarks: 20,
     submissions: [
-      ["student", "https://example.com/neha/marks-calculator", "Averages and grades work. I also handle empty input.", 17, "Clear functions and good input checks. Next time, move the grade limits into one place."],
+      ["mahaswi", "https://example.com/neha/marks-calculator", "Averages and grades work. I also handle empty input.", 17, "Clear functions and good input checks. Next time, move the grade limits into one place."],
       ["saikiran", "https://example.com/saikiran/marks-calculator", "", 19, "Excellent work."],
       ["sowmya", "https://example.com/sowmya/marks-calculator", "I could not finish the grade part.", null, ""],
     ],

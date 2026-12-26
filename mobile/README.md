@@ -16,7 +16,7 @@ It talks to the Next.js server's mobile API (`/api/mobile/...`), so the server m
 
 Windows Firewall may ask to allow Node.js on private networks. Allow it, or the phone cannot reach the server.
 
-Sign in with a student account from the main README (for example `student@demo.test` and the `DEMO_PASSWORD`).
+Sign in with a student account from the main README (for example `mahaswi@demo.test` and the `DEMO_PASSWORD`).
 
 ## What the app does
 

@@ -28,9 +28,9 @@ All demo accounts use the `DEMO_PASSWORD` you chose.
 
 | Role | Email | Notes |
 |---|---|---|
-| Admin | admin@demo.test | Manages users, courses and departments |
-| Instructor | instructor@demo.test | Teaches all 12 demo courses |
-| Student | student@demo.test | Enrolled in 12 courses, with completed results |
+| Admin | digitit@demo.test | Manages users, courses and departments |
+| Instructor | rupesh@demo.test | Teaches all 12 demo courses |
+| Student | mahaswi@demo.test | Enrolled in 12 courses, with completed results |
 
 The demo data also includes 2 more instructor accounts (Farah Sheikh, Meera Pillai) that teach no courses, 8 students across 4 departments, 12 courses, 17 quizzes and assessments (including drafts), completed attempts with results, and projects with submissions.
 
