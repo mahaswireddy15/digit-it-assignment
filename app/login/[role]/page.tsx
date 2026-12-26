@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { isRole, ROLE_LABEL, ROLES, type Role } from "@/lib/roles";
+import { ROLE_MARK } from "@/components/RoleMark";
 import LoginForm from "./LoginForm";
 import styles from "./login.module.css";
 
@@ -70,11 +71,15 @@ export default async function LoginPage({ params }: Props) {
       <section className={styles.panel}>
         <div className={styles.formWrap}>
           <nav className={styles.tabs} aria-label="Choose account type">
-            {ROLES.map((r) => (
-              <Link key={r} href={`/login/${r}`} aria-current={r === role ? "page" : undefined}>
-                {ROLE_LABEL[r]}
-              </Link>
-            ))}
+            {ROLES.map((r) => {
+              const Icon = ROLE_MARK[r].icon;
+              return (
+                <Link key={r} href={`/login/${r}`} aria-current={r === role ? "page" : undefined}>
+                  <Icon size={18} aria-hidden="true" />
+                  {ROLE_LABEL[r]}
+                </Link>
+              );
+            })}
           </nav>
           <h1 className={styles.title}>{ROLE_LABEL[role]} sign in</h1>
           <LoginForm key={role} role={role} />

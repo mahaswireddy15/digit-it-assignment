@@ -31,6 +31,7 @@ export default async function StudentDashboard() {
     <>
       <Welcome
         name={user.name}
+        role="student"
         stats={[
           { value: courses.rows[0].n, label: "Courses", href: "/student/courses" },
           { value: todo.length, label: "Assessments to take", href: "/student/assessments" },

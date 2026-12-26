@@ -1,14 +1,22 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Role } from "@/lib/roles";
+import RoleMark, { ROLE_MARK } from "./RoleMark";
 import styles from "./ui.module.css";
 
 export type Stat = { value: ReactNode; label: string; href?: string };
 
 /** Coloured block at the top of each dashboard: a greeting and the key numbers. */
-export function Welcome({ name, stats }: { name: string; stats: Stat[] }) {
+export function Welcome({ name, stats, role }: { name: string; stats: Stat[]; role: Role }) {
   return (
     <div className={styles.welcome}>
-      <h1>Welcome, {name}</h1>
+      <div className={styles.welcomeHead}>
+        <RoleMark role={role} size={56} />
+        <div>
+          <h1>Welcome, {name}</h1>
+          <p>{ROLE_MARK[role].portal}</p>
+        </div>
+      </div>
       <div className={styles.stats}>
         {stats.map((s) => {
           const content = (

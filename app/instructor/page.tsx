@@ -57,6 +57,7 @@ export default async function InstructorDashboard() {
     <>
       <Welcome
         name={user.name}
+        role="instructor"
         stats={[
           { value: courses.length, label: "Courses", href: "/instructor/courses" },
           { value: counts.rows[0].students, label: "Students" },

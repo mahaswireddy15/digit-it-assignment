@@ -4,6 +4,7 @@ import { logout } from "@/app/actions";
 import type { User } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/roles";
 import MobileMenu from "./MobileMenu";
+import RoleMark, { ROLE_MARK } from "./RoleMark";
 import Notice from "./Notice";
 import ThemeToggle from "./ThemeToggle";
 import NavLinks, { type NavItem } from "./NavLinks";
@@ -20,7 +21,17 @@ export default function AppShell(props: { user: User; nav: NavItem[]; children: 
   return (
     <div data-role={props.user.role} className={styles.shell}>
       <aside className={styles.sidebar}>
-        <MobileMenu brand={<Link href={`/${props.user.role}`} className={styles.brand}>Learning Analytics</Link>}>
+        <MobileMenu
+          brand={
+            <Link href={`/${props.user.role}`} className={styles.brandRow}>
+              <RoleMark role={props.user.role} size={36} />
+              <span className={styles.brand}>
+                Learning Analytics
+                <span className={styles.portalName}>{ROLE_MARK[props.user.role].portal}</span>
+              </span>
+            </Link>
+          }
+        >
           <NavLinks items={props.nav} />
           <div className={styles.account}>
             <Link href={`/${props.user.role}/profile`} className={styles.accountLink}>

@@ -113,6 +113,7 @@ export default async function AdminHome() {
     <>
       <Welcome
         name={user.name}
+        role="admin"
         stats={[
           { value: c.students, label: "Active students", href: "/admin/users?role=student&status=active" },
           { value: c.instructors, label: "Active instructors", href: "/admin/users?role=instructor&status=active" },

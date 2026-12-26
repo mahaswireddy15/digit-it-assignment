@@ -491,3 +491,21 @@ a.stat:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1); transform: translateY(
 @media (prefers-reduced-motion: reduce) {
   .loadingBar, .loadingBlock, .loadingHeading { animation: none; }
 }
+
+/* Role identity: an icon badge, the portal name, and a gradient on each role's welcome panel */
+.roleMark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.brandRow { display: flex; align-items: center; gap: 12px; }
+.portalName { display: block; font-size: 13px; color: rgba(255, 255, 255, 0.8); font-weight: 500; letter-spacing: 0.02em; }
+.welcomeHead { display: flex; align-items: center; gap: 16px; }
+.welcomeHead h1 { font-size: 28px; letter-spacing: -0.015em; }
+.welcomeHead p { color: rgba(255, 255, 255, 0.85); margin-top: 2px; }
+.welcome { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); }
+
+.brandRow { color: #fff; text-decoration: none; }
