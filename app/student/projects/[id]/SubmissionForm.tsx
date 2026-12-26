@@ -23,7 +23,7 @@ export default function SubmissionForm({ projectId, url, notes, hasFile }: Props
       <p className={styles.muted}>Add a link, a file, or both.</p>
       <div className={styles.field}>
         <label htmlFor="url">Link (GitHub, Google Drive or a website)</label>
-        <input id="url" name="url" type="url" defaultValue={values.url} placeholder="https://" />
+        <input id="url" name="url" type="url" defaultValue={values.url} />
       </div>
       <div className={styles.field}>
         <label htmlFor="file">{hasFile ? "Replace file" : "File"}</label>

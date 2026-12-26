@@ -6,7 +6,7 @@ import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { param, type SearchParams } from "@/lib/params";
 
-export const metadata: Metadata = { title: "Assessments" };
+export const metadata: Metadata = { title: "Assessments", description: "Create, publish and review your quizzes and assessments." };
 
 const STATUS: Record<string, string> = { draft: "Draft", published: "Published", released: "Results released" };
 
@@ -42,7 +42,7 @@ export default async function InstructorAssessments({ searchParams }: { searchPa
         <Form action="/instructor/assessments" className={styles.filters} key={`${q}|${status}`}>
           <div className={styles.field}>
             <label htmlFor="q">Search</label>
-            <input id="q" name="q" type="search" defaultValue={q} placeholder="Title or course" />
+            <input id="q" name="q" type="search" defaultValue={q} />
           </div>
           <div className={styles.field}>
             <label htmlFor="status">Status</label>

@@ -5,7 +5,7 @@ import { formatDate } from "@/lib/dates";
 import { projectStatus, studentProjects } from "@/lib/projects";
 import { requireStudent } from "@/lib/student";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = { title: "Projects", description: "Your projects, with due dates and submission status." };
 
 export default async function StudentProjects() {
   const user = await requireStudent();

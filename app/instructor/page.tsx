@@ -15,7 +15,7 @@ import {
 } from "@/lib/reports";
 import { RECOMMEND_BELOW } from "@/lib/student";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export const metadata: Metadata = { title: "Instructor dashboard", description: "Your courses, assessments to review and results at a glance." };
 
 const HELP_LIMIT = 15;
 

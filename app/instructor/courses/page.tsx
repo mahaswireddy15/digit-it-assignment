@@ -4,7 +4,7 @@ import styles from "@/components/ui.module.css";
 import { requireRole } from "@/lib/auth";
 import { instructorCourses } from "@/lib/reports";
 
-export const metadata: Metadata = { title: "Courses" };
+export const metadata: Metadata = { title: "Courses", description: "Your courses, with their students, materials and assessments." };
 
 export default async function InstructorCourses() {
   const user = await requireRole("instructor");

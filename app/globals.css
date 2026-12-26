@@ -15,7 +15,12 @@ body {
   font-family: var(--font), system-ui, sans-serif;
   color: var(--ink);
   background: #fff;
+  /* Long words, emails and links wrap instead of pushing the page wider than the screen. */
+  overflow-wrap: anywhere;
+  /* Safety net: the page never scrolls sideways. Tables keep their own scroll box. */
+  overflow-x: clip;
 }
+img, svg, video, iframe { max-width: 100%; }
 a { color: var(--ink); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
@@ -28,4 +33,12 @@ a { color: var(--ink); }
   color: inherit;
   font: inherit;
   cursor: pointer;
+}
+
+/* Email and phone links look like links, so people can tell they can be tapped. */
+a[href^="mailto:"], a[href^="tel:"] { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phones: fields at least 16 px, so iPhones do not zoom in when a field is tapped. */
+@media (max-width: 560px) {
+  input, select, textarea { font-size: 16px !important; }
 }

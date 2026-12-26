@@ -5,7 +5,7 @@ import styles from "@/components/ui.module.css";
 import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export const metadata: Metadata = { title: "Admin dashboard", description: "Platform overview for admins: active users, courses and items that need attention." };
 
 const pct = (value: number | null) => (value === null ? "No results yet" : `${value}%`);
 

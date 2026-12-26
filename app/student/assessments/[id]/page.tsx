@@ -14,7 +14,7 @@ import {
 import { loadAttempt, startAttempt } from "../../actions";
 import TestForm from "./TestForm";
 
-export const metadata: Metadata = { title: "Assessment" };
+export const metadata: Metadata = { title: "Assessment", description: "Take an assessment or view your result, with topic-wise feedback." };
 
 // One address for the whole life of an assessment. What it shows depends only on the
 // database, so refreshing or coming back later always lands in the right place.

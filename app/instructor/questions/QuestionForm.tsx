@@ -48,7 +48,6 @@ export default function QuestionForm({ assessmentId, topics, question }: Props) 
               name={`option${i}`}
               defaultValue={values[`option${i}`]}
               aria-label={`Option ${letter}`}
-              placeholder={`Option ${letter}`}
               maxLength={500}
               required
             />

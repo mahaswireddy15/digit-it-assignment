@@ -5,7 +5,7 @@ import styles from "@/components/ui.module.css";
 import { param, type SearchParams } from "@/lib/params";
 import { assessmentState, listAssessments, requireStudent, type StudentAssessment } from "@/lib/student";
 
-export const metadata: Metadata = { title: "Quizzes and assessments" };
+export const metadata: Metadata = { title: "Quizzes and assessments", description: "Quizzes and assessments you can take, with their status and results." };
 
 const SECTIONS = [
   { kind: "quiz", heading: "Quizzes", empty: "No quizzes yet." },
@@ -37,7 +37,7 @@ export default async function StudentAssessments({ searchParams }: { searchParam
       <div className={styles.pageHead}>
         <h1>Quizzes and assessments</h1>
         <Form action="/student/assessments" className={styles.inlineSearch} key={q}>
-          <input name="q" type="search" defaultValue={q} placeholder="Title or course" aria-label="Search quizzes and assessments" />
+          <input name="q" type="search" defaultValue={q} aria-label="Search quizzes and assessments" />
           <button type="submit" className={styles.secondary}>Search</button>
         </Form>
       </div>

@@ -4,7 +4,7 @@ import { Recommendations, TopicScores } from "@/components/TopicReport";
 import styles from "@/components/ui.module.css";
 import { assessmentState, listAssessments, requireStudent, topicResults } from "@/lib/student";
 
-export const metadata: Metadata = { title: "Performance" };
+export const metadata: Metadata = { title: "Performance", description: "Your scores and topic-wise performance, with study recommendations." };
 
 export default async function StudentPerformance() {
   const user = await requireStudent();

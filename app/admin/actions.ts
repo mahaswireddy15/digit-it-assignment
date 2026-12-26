@@ -7,6 +7,7 @@ import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { isDuplicate, passwordProblem, text, type FormState } from "@/lib/forms";
 import { parseId } from "@/lib/params";
+import { noticeHref } from "@/lib/notices";
 import { isRole } from "@/lib/roles";
 
 // Server actions can be called directly, so every one checks for an admin first.
@@ -77,10 +78,12 @@ export async function saveUser(
 
 export async function setUserActive(id: number, active: boolean) {
   const admin = await requireRole("admin");
-  if (id === admin.id) return; // an admin cannot lock themselves out
+  // An admin cannot lock themselves out.
+  if (id === admin.id) redirect(noticeHref(`/admin/users/${id}`, "own-account"));
   await db.query("UPDATE users SET is_active = $2 WHERE id = $1", [id, active]);
   if (!active) await db.query("DELETE FROM sessions WHERE user_id = $1", [id]);
   refresh();
+  redirect(noticeHref(`/admin/users/${id}`, active ? "user-activated" : "user-deactivated"));
 }
 
 /** Creates a course when id is null, otherwise updates that course. */
@@ -146,19 +149,23 @@ export async function setCourseActive(id: number, active: boolean) {
   await requireRole("admin");
   await db.query("UPDATE courses SET is_active = $2 WHERE id = $1", [id, active]);
   refresh();
+  redirect(noticeHref(`/admin/courses/${id}`, active ? "course-activated" : "course-archived"));
 }
 
 export async function enrolStudents(courseId: number, form: FormData) {
   await requireRole("admin");
   const ids = form.getAll("student").map((v) => parseId(String(v))).filter((v) => v !== null);
   // Selecting from users means only active students can ever be enrolled.
-  await db.query(
+  const { rowCount } = await db.query(
     `INSERT INTO enrollments (course_id, student_id)
      SELECT $1, id FROM users WHERE id = ANY($2::int[]) AND role = 'student' AND is_active
      ON CONFLICT DO NOTHING`,
     [courseId, ids],
   );
   refresh();
+  redirect(
+    noticeHref(`/admin/courses/${courseId}`, rowCount ? "students-enrolled" : "students-not-enrolled"),
+  );
 }
 
 export async function removeStudent(courseId: number, studentId: number) {
@@ -168,4 +175,5 @@ export async function removeStudent(courseId: number, studentId: number) {
     studentId,
   ]);
   refresh();
+  redirect(noticeHref(`/admin/courses/${courseId}`, "student-removed"));
 }

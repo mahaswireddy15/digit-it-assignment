@@ -10,7 +10,7 @@ import { parseId } from "@/lib/params";
 import { deleteMaterial } from "../../actions";
 import MaterialForm from "../MaterialForm";
 
-export const metadata: Metadata = { title: "Edit material" };
+export const metadata: Metadata = { title: "Edit material", description: "Edit a learning material for one of your courses." };
 
 export default async function MaterialPage({ params }: { params: Promise<{ id: string }> }) {
   await requireRole("instructor");

@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 import { getOwnAssessment, topicNames } from "@/lib/instructor";
 import GenerateForm from "./GenerateForm";
 
-export const metadata: Metadata = { title: "Generate questions" };
+export const metadata: Metadata = { title: "Generate questions", description: "Generate multiple-choice questions for an assessment from your course materials." };
 export const maxDuration = 60; // seconds the host should allow for the AI's reply
 
 export default async function GeneratePage({ params }: { params: Promise<{ id: string }> }) {

@@ -38,7 +38,7 @@ export default function MaterialForm({ courseId, topics, material }: Props) {
       </div>
       <div className={styles.field}>
         <label htmlFor="url">Web link</label>
-        <input id="url" name="url" type="url" defaultValue={values.url} placeholder="https://" />
+        <input id="url" name="url" type="url" defaultValue={values.url} />
       </div>
       <div className={styles.field}>
         <label htmlFor="file">{material?.fileName ? "Replace file" : "File"}</label>

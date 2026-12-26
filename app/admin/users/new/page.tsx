@@ -4,7 +4,7 @@ import styles from "@/components/ui.module.css";
 import { requireRole } from "@/lib/auth";
 import UserForm from "../UserForm";
 
-export const metadata: Metadata = { title: "Add user" };
+export const metadata: Metadata = { title: "Add user", description: "Create a new admin, instructor or student account." };
 
 export default async function NewUserPage() {
   await requireRole("admin");

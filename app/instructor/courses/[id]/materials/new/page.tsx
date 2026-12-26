@@ -4,7 +4,7 @@ import MaterialForm from "@/app/instructor/materials/MaterialForm";
 import styles from "@/components/ui.module.css";
 import { getOwnCourse, topicNames } from "@/lib/instructor";
 
-export const metadata: Metadata = { title: "Add material" };
+export const metadata: Metadata = { title: "Add material", description: "Add a note, link or file as learning material for this course." };
 
 export default async function NewMaterialPage({ params }: { params: Promise<{ id: string }> }) {
   const course = await getOwnCourse((await params).id);

@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/dates";
 import { param, type SearchParams } from "@/lib/params";
 import { instructorProjects } from "@/lib/projects";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = { title: "Projects", description: "Projects you set for your courses, and the student submissions for each." };
 
 export default async function InstructorProjects({ searchParams }: { searchParams: SearchParams }) {
   const user = await requireRole("instructor");
@@ -24,7 +24,7 @@ export default async function InstructorProjects({ searchParams }: { searchParam
         <Form action="/instructor/projects" className={styles.filters} key={q}>
           <div className={styles.field}>
             <label htmlFor="q">Search</label>
-            <input id="q" name="q" type="search" defaultValue={q} placeholder="Title or course" />
+            <input id="q" name="q" type="search" defaultValue={q} />
           </div>
           <button type="submit" className={styles.secondary}>Apply</button>
         </Form>

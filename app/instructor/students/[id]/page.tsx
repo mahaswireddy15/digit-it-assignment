@@ -10,7 +10,7 @@ import { db } from "@/lib/db";
 import { parseId } from "@/lib/params";
 import { resultRows, topicScores } from "@/lib/reports";
 
-export const metadata: Metadata = { title: "Student report" };
+export const metadata: Metadata = { title: "Student report", description: "A student's results and topic-wise performance in your courses." };
 
 export default async function StudentReport({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireRole("instructor");
@@ -38,7 +38,7 @@ export default async function StudentReport({ params }: { params: Promise<{ id: 
       <div className={styles.pageHead}>
         <div>
           <h1>{rows[0].name}</h1>
-          <p className={styles.muted}>{rows[0].email}</p>
+          <p className={styles.muted}><a href={`mailto:${rows[0].email}`}>{rows[0].email}</a></p>
         </div>
       </div>
       {results.length === 0 ? (

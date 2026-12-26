@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 import { studentProjects } from "@/lib/projects";
 import { assessmentState, listAssessments, requireStudent } from "@/lib/student";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export const metadata: Metadata = { title: "Student dashboard", description: "Your courses, assessments to take and projects that need attention." };
 
 // The dashboard shows what needs doing. Scores, topics and recommendations are on Performance.
 export default async function StudentDashboard() {

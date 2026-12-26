@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { noticeHref } from "@/lib/notices";
 import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { fromInputDate } from "@/lib/dates";
@@ -66,7 +67,8 @@ export async function deleteProject(id: number) {
     [id],
   );
   refresh();
-  if (rowCount) redirect("/instructor/projects");
+  if (rowCount) redirect(noticeHref("/instructor/projects", "project-deleted"));
+  redirect(noticeHref(`/instructor/projects/${id}`, "project-not-deleted"));
 }
 
 /**

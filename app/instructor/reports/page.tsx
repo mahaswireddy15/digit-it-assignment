@@ -10,7 +10,7 @@ import { db } from "@/lib/db";
 import type { SearchParams } from "@/lib/params";
 import { reportFilters, resultRows, summarise, topicScores } from "@/lib/reports";
 
-export const metadata: Metadata = { title: "Reports" };
+export const metadata: Metadata = { title: "Reports", description: "Results across your courses, with filters and a CSV export." };
 
 const SHOWN = 100;
 
@@ -52,7 +52,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
         <Form action="/instructor/reports" className={styles.filters} key={query}>
           <div className={styles.field}>
             <label htmlFor="q">Student</label>
-            <input id="q" name="q" type="search" defaultValue={f.q} placeholder="Name or email" />
+            <input id="q" name="q" type="search" defaultValue={f.q} />
           </div>
           <div className={styles.field}>
             <label htmlFor="course">Course</label>

@@ -5,7 +5,7 @@ import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import CourseForm from "../CourseForm";
 
-export const metadata: Metadata = { title: "Add course" };
+export const metadata: Metadata = { title: "Add course", description: "Create a new course and set its department, instructor and semester." };
 
 export default async function NewCoursePage() {
   await requireRole("admin");

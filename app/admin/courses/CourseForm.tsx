@@ -31,7 +31,7 @@ export default function CourseForm({ instructors, course }: Props) {
 
       <div className={styles.field}>
         <label htmlFor="code">Course code</label>
-        <input id="code" name="code" defaultValue={values.code} maxLength={12} placeholder="CS101" required />
+        <input id="code" name="code" defaultValue={values.code} maxLength={12} required />
       </div>
       <div className={styles.field}>
         <label htmlFor="title">Title</label>

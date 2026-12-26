@@ -10,7 +10,7 @@ import { ROLE_LABEL, type Role } from "@/lib/roles";
 import { setUserActive } from "../../actions";
 import UserForm from "../UserForm";
 
-export const metadata: Metadata = { title: "Edit user" };
+export const metadata: Metadata = { title: "Edit user", description: "View and edit a user's details, and activate or deactivate the account." };
 
 type Props = { params: Promise<{ id: string }>; searchParams: SearchParams };
 

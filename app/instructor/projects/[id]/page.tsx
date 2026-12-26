@@ -9,7 +9,7 @@ import { deleteProject } from "../../project-actions";
 import ProjectForm from "../ProjectForm";
 import MarkForm from "./MarkForm";
 
-export const metadata: Metadata = { title: "Project" };
+export const metadata: Metadata = { title: "Project", description: "Review student submissions for a project, and give marks and feedback." };
 
 export default async function InstructorProject({ params }: { params: Promise<{ id: string }> }) {
   const project = await getOwnProject((await params).id);

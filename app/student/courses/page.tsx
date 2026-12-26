@@ -4,7 +4,7 @@ import styles from "@/components/ui.module.css";
 import { db } from "@/lib/db";
 import { requireStudent } from "@/lib/student";
 
-export const metadata: Metadata = { title: "My courses" };
+export const metadata: Metadata = { title: "My courses", description: "The courses you are enrolled in, with their materials and assessments." };
 
 export default async function StudentCourses() {
   const user = await requireStudent();

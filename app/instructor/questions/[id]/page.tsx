@@ -8,7 +8,7 @@ import { getOwnAssessment, topicNames } from "@/lib/instructor";
 import { parseId } from "@/lib/params";
 import QuestionForm from "../QuestionForm";
 
-export const metadata: Metadata = { title: "Edit question" };
+export const metadata: Metadata = { title: "Edit question", description: "Edit a question, its options and its explanation." };
 
 export default async function QuestionPage({ params }: { params: Promise<{ id: string }> }) {
   await requireRole("instructor");

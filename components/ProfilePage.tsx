@@ -27,8 +27,13 @@ export default async function ProfilePage({ role }: { role: Role }) {
           <div>
             <h1>{user.name}</h1>
             <p>
-              {ROLE_LABEL[role]}, {user.email}
+              {ROLE_LABEL[role]}, <a href={`mailto:${user.email}`}>{user.email}</a>
             </p>
+            {p.phone && (
+              <p>
+                Phone: <a href={`tel:${p.phone.replace(/[^\d+]/g, "")}`}>{p.phone}</a>
+              </p>
+            )}
           </div>
         </div>
         <dl className={`${styles.stats} ${styles.profileTiles}`}>

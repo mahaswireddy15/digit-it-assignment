@@ -28,7 +28,12 @@ const ANSWERS = [1, 3, 0, 2, 2, 0, null, 1, 3, null];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { role } = await params;
-  return { title: isRole(role) ? `${ROLE_LABEL[role]} sign in` : "Not found" };
+  return isRole(role)
+    ? {
+        title: `${ROLE_LABEL[role]} sign in`,
+        description: `Sign in to Learning Analytics as a ${ROLE_LABEL[role].toLowerCase()}.`,
+      }
+    : { title: "Not found" };
 }
 
 export default async function LoginPage({ params }: Props) {
@@ -41,7 +46,9 @@ export default async function LoginPage({ params }: Props) {
   return (
     <main className={styles.page} data-role={role}>
       <section className={styles.intro}>
-        <p className={styles.brand}>Learning Analytics</p>
+        <p>
+          <Link href={`/login/${role}`} className={styles.brand}>Learning Analytics</Link>
+        </p>
         <div className={styles.sheet} aria-hidden="true">
           {ANSWERS.map((answer, row) => (
             <div key={row} className={styles.row}>

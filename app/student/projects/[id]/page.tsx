@@ -8,7 +8,7 @@ import { projectStatus, studentProjects } from "@/lib/projects";
 import { requireStudent } from "@/lib/student";
 import SubmissionForm from "./SubmissionForm";
 
-export const metadata: Metadata = { title: "Project" };
+export const metadata: Metadata = { title: "Project", description: "Submit or update your work for a project." };
 
 export default async function StudentProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireStudent();

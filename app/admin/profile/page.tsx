@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ProfilePage from "@/components/ProfilePage";
 
-export const metadata: Metadata = { title: "Profile" };
+export const metadata: Metadata = { title: "My profile", description: "Update your own profile, phone number and password." };
 
 export default function Page() {
   return <ProfilePage role="admin" />;

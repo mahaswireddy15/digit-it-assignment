@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 import { param, type SearchParams } from "@/lib/params";
 import { getEnrolledCourse, listAssessments, requireStudent } from "@/lib/student";
 
-export const metadata: Metadata = { title: "Course" };
+export const metadata: Metadata = { title: "Course", description: "Materials and assessments for one of your courses." };
 
 type Props = { params: Promise<{ id: string }>; searchParams: SearchParams };
 
@@ -64,7 +64,7 @@ export default async function StudentCourse({ params, searchParams }: Props) {
         <Form action={`/student/courses/${course.id}`} scroll={false} className={styles.filters} key={`${q}|${topic}`}>
           <div className={styles.field}>
             <label htmlFor="q">Search</label>
-            <input id="q" name="q" type="search" defaultValue={q} placeholder="Words in the title or notes" />
+            <input id="q" name="q" type="search" defaultValue={q} />
           </div>
           <div className={styles.field}>
             <label htmlFor="topic">Topic</label>

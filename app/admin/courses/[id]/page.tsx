@@ -10,7 +10,7 @@ import { param, parseId, type SearchParams } from "@/lib/params";
 import { enrolStudents, removeStudent, setCourseActive } from "../../actions";
 import CourseForm from "../CourseForm";
 
-export const metadata: Metadata = { title: "Edit course" };
+export const metadata: Metadata = { title: "Edit course", description: "Edit a course, its instructor and its enrolled students." };
 
 const PICKER_LIMIT = 50;
 
@@ -98,7 +98,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
                       <td>
                         <Link href={`/admin/users/${s.id}`}>{s.name}</Link>
                         <div className={styles.muted}>
-                          {s.email}
+                          <a href={`mailto:${s.email}`}>{s.email}</a>
                           {!s.is_active && " (inactive)"}
                         </div>
                       </td>
@@ -122,7 +122,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
           <Form action={`/admin/courses/${id}`} scroll={false} className={styles.filters} key={q}>
             <div className={styles.field}>
               <label htmlFor="q">Find a student</label>
-              <input id="q" name="q" type="search" defaultValue={q} placeholder="Name or email" />
+              <input id="q" name="q" type="search" defaultValue={q} />
             </div>
             <button type="submit" className={styles.secondary}>
               Search
@@ -139,7 +139,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
                   <label key={s.id}>
                     <input type="checkbox" name="student" value={s.id} />
                     <span>
-                      {s.name} <span className={styles.muted}>{s.email}</span>
+                      {s.name} <span className={styles.muted}><a href={`mailto:${s.email}`}>{s.email}</a></span>
                     </span>
                   </label>
                 ))}

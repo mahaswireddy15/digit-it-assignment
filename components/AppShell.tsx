@@ -1,8 +1,10 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import { logout } from "@/app/actions";
 import type { User } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/roles";
+import MobileMenu from "./MobileMenu";
+import Notice from "./Notice";
 import NavLinks, { type NavItem } from "./NavLinks";
 import styles from "./ui.module.css";
 
@@ -17,23 +19,29 @@ export default function AppShell(props: { user: User; nav: NavItem[]; children: 
   return (
     <div data-role={props.user.role} className={styles.shell}>
       <aside className={styles.sidebar}>
-        <span className={styles.brand}>Learning Analytics</span>
-        <NavLinks items={props.nav} />
-        <div className={styles.account}>
-          <Link href={`/${props.user.role}/profile`} className={styles.accountLink}>
-            <span className={styles.accountAvatar} aria-hidden="true">{initials}</span>
-            <span className={styles.accountText}>
-              <strong>{props.user.name}</strong>
-              <small>{ROLE_LABEL[props.user.role]}</small>
-            </span>
-          </Link>
-          <form action={logout}>
-            <button type="submit" className={styles.accountSignOut}>Sign out</button>
-          </form>
-        </div>
+        <MobileMenu brand={<Link href={`/${props.user.role}`} className={styles.brand}>Learning Analytics</Link>}>
+          <NavLinks items={props.nav} />
+          <div className={styles.account}>
+            <Link href={`/${props.user.role}/profile`} className={styles.accountLink}>
+              <span className={styles.accountAvatar} aria-hidden="true">{initials}</span>
+              <span className={styles.accountText}>
+                <strong>{props.user.name}</strong>
+                <small>{ROLE_LABEL[props.user.role]}</small>
+              </span>
+            </Link>
+            <form action={logout}>
+              <button type="submit" className={styles.accountSignOut}>Sign out</button>
+            </form>
+          </div>
+        </MobileMenu>
       </aside>
       <div className={styles.content}>
-        <main className={styles.main}>{props.children}</main>
+        <main className={styles.main}>
+          <Suspense fallback={null}>
+            <Notice />
+          </Suspense>
+          {props.children}
+        </main>
       </div>
     </div>
   );

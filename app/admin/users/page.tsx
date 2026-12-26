@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 import { param, parseId, type SearchParams } from "@/lib/params";
 import { isRole, ROLE_LABEL, ROLES, type Role } from "@/lib/roles";
 
-export const metadata: Metadata = { title: "Users" };
+export const metadata: Metadata = { title: "Users", description: "Find, filter and manage admin, instructor and student accounts." };
 
 const PAGE_SIZE = 20;
 
@@ -53,7 +53,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Search
         <Form action="/admin/users" className={styles.filters} key={`${q}|${role}|${status}`}>
           <div className={styles.field}>
             <label htmlFor="q">Search</label>
-            <input id="q" name="q" type="search" defaultValue={q} placeholder="Name or email" />
+            <input id="q" name="q" type="search" defaultValue={q} />
           </div>
           <div className={styles.field}>
             <label htmlFor="role">Role</label>
@@ -101,7 +101,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Search
                     <td>
                       <Link href={`/admin/users/${u.id}`}>{u.name}</Link>
                     </td>
-                    <td>{u.email}</td>
+                    <td><a href={`mailto:${u.email}`}>{u.email}</a></td>
                     <td>{ROLE_LABEL[u.role as Role]}</td>
                     <td className={styles.num}>{u.courses ?? "–"}</td>
                     <td className={u.is_active ? undefined : styles.off}>

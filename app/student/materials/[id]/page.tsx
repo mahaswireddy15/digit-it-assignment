@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 import { parseId } from "@/lib/params";
 import { requireStudent } from "@/lib/student";
 
-export const metadata: Metadata = { title: "Material" };
+export const metadata: Metadata = { title: "Material", description: "Read a learning material from one of your courses." };
 
 export default async function StudentMaterial({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireStudent();

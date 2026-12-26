@@ -18,6 +18,7 @@ import {
   publishProblems,
   topicId,
 } from "@/lib/instructor";
+import { noticeHref } from "@/lib/notices";
 import { parseId } from "@/lib/params";
 
 const refresh = () => revalidatePath("/instructor", "layout");
@@ -86,14 +87,14 @@ export async function saveMaterial(
     );
   }
   refresh();
-  redirect(`/instructor/courses/${course.id}`);
+  redirect(noticeHref(`/instructor/courses/${course.id}`, "material-saved"));
 }
 
 export async function deleteMaterial(id: number) {
   const course = await ownMaterialCourse(id);
   await db.query("DELETE FROM materials WHERE id = $1", [id]);
   refresh();
-  redirect(`/instructor/courses/${course.id}`);
+  redirect(noticeHref(`/instructor/courses/${course.id}`, "material-deleted"));
 }
 
 /* Assessments */
@@ -141,31 +142,39 @@ export async function saveAssessment(
     [courseId, values.title, values.instructions, duration, passMarks, values.kind],
   );
   refresh();
-  redirect(`/instructor/assessments/${rows[0].id}`);
+  redirect(noticeHref(`/instructor/assessments/${rows[0].id}`, "assessment-saved"));
 }
 
 export async function publishAssessment(id: number) {
+  let blocked = false;
   await changeDraft(id, async (client) => {
     // Checked again here, under the lock. If it fails, the page lists the problems.
-    if ((await publishProblems(client, id)).length > 0) return;
+    if ((await publishProblems(client, id)).length > 0) {
+      blocked = true;
+      return;
+    }
     await client.query("UPDATE assessments SET status = 'published' WHERE id = $1", [id]);
   });
   refresh();
+  redirect(noticeHref(`/instructor/assessments/${id}`, blocked ? "publish-blocked" : "assessment-published"));
 }
 
 export async function returnToDraft(id: number) {
   await getOwnAssessment(id);
+  let returned = false;
   await transaction(async (client) => {
     await lockAssessment(client, id);
     // A separate query after the lock, so an attempt started a moment ago is seen.
     // Editing questions that a student has already answered would corrupt their result.
-    await client.query(
+    const { rowCount } = await client.query(
       `UPDATE assessments SET status = 'draft'
         WHERE id = $1 AND NOT EXISTS (SELECT 1 FROM attempts WHERE assessment_id = $1)`,
       [id],
     );
+    returned = rowCount === 1;
   });
   refresh();
+  redirect(noticeHref(`/instructor/assessments/${id}`, returned ? "assessment-returned" : "return-blocked"));
 }
 
 /**
@@ -175,24 +184,27 @@ export async function returnToDraft(id: number) {
 export async function releaseResults(id: number) {
   await getOwnAssessment(id);
   await finishExpired({ assessmentId: id });
+  let released = false;
   await transaction(async (client) => {
     await lockAssessment(client, id);
-    await client.query(
+    const { rowCount } = await client.query(
       `UPDATE assessments SET results_released = TRUE
         WHERE id = $1 AND status = 'published'
           AND EXISTS (SELECT 1 FROM attempts WHERE assessment_id = $1)
           AND NOT EXISTS (SELECT 1 FROM attempts WHERE assessment_id = $1 AND submitted_at IS NULL)`,
       [id],
     );
+    released = rowCount === 1;
   });
   refresh();
+  redirect(noticeHref(`/instructor/assessments/${id}`, released ? "results-released" : "results-blocked"));
 }
 
 export async function deleteAssessment(id: number) {
   const assessment = await getOwnAssessment(id);
   await changeDraft(id, (client) => client.query("DELETE FROM assessments WHERE id = $1", [id]));
   refresh();
-  redirect(`/instructor/courses/${assessment.course_id}`);
+  redirect(noticeHref(`/instructor/courses/${assessment.course_id}`, "assessment-deleted"));
 }
 
 /* Questions */
@@ -255,7 +267,7 @@ export async function saveQuestion(
   });
   if (!changed) return fail(LOCKED);
   refresh();
-  redirect(`/instructor/assessments/${assessmentId}`);
+  redirect(noticeHref(`/instructor/assessments/${assessmentId}`, "question-saved"));
 }
 
 export async function deleteQuestion(assessmentId: number, id: number) {
@@ -263,6 +275,7 @@ export async function deleteQuestion(assessmentId: number, id: number) {
     client.query("DELETE FROM questions WHERE id = $1 AND assessment_id = $2", [id, assessmentId]),
   );
   refresh();
+  redirect(noticeHref(`/instructor/assessments/${assessmentId}`, "question-deleted"));
 }
 
 /** Marks an AI question as checked by the instructor. */
@@ -274,6 +287,7 @@ export async function approveQuestion(assessmentId: number, id: number) {
     ]),
   );
   refresh();
+  redirect(noticeHref(`/instructor/assessments/${assessmentId}`, "question-approved"));
 }
 
 export type GenerateInput = { topic: string; difficulty: string; material: string; count: number };

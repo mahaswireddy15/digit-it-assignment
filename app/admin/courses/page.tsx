@@ -6,7 +6,7 @@ import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { param, parseId, type SearchParams } from "@/lib/params";
 
-export const metadata: Metadata = { title: "Courses" };
+export const metadata: Metadata = { title: "Courses", description: "Browse, search and filter every course on the platform, and manage their status." };
 
 export default async function CoursesPage({ searchParams }: { searchParams: SearchParams }) {
   await requireRole("admin");
@@ -42,7 +42,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
         <Form action="/admin/courses" className={styles.filters} key={`${q}|${instructor}|${status}`}>
           <div className={styles.field}>
             <label htmlFor="q">Search</label>
-            <input id="q" name="q" type="search" defaultValue={q} placeholder="Title or code" />
+            <input id="q" name="q" type="search" defaultValue={q} />
           </div>
           <div className={styles.field}>
             <label htmlFor="instructor">Instructor</label>

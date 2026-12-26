@@ -4,7 +4,7 @@ import AssessmentForm from "@/app/instructor/assessments/AssessmentForm";
 import styles from "@/components/ui.module.css";
 import { getOwnCourse } from "@/lib/instructor";
 
-export const metadata: Metadata = { title: "Create assessment" };
+export const metadata: Metadata = { title: "Create assessment", description: "Create a new quiz or assessment for this course." };
 
 export default async function NewAssessmentPage({ params }: { params: Promise<{ id: string }> }) {
   const course = await getOwnCourse((await params).id);

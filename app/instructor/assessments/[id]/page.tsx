@@ -15,7 +15,7 @@ import {
 } from "../../actions";
 import AssessmentForm from "../AssessmentForm";
 
-export const metadata: Metadata = { title: "Assessment" };
+export const metadata: Metadata = { title: "Assessment", description: "Set an assessment's questions, timing and passing marks, and see its results." };
 
 export default async function AssessmentPage({
   params,

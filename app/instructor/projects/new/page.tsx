@@ -5,7 +5,7 @@ import { requireRole } from "@/lib/auth";
 import { instructorCourses } from "@/lib/reports";
 import ProjectForm from "../ProjectForm";
 
-export const metadata: Metadata = { title: "Create project" };
+export const metadata: Metadata = { title: "Create project", description: "Set up a project with a description, due date and submission rules." };
 
 export default async function NewProjectPage() {
   const user = await requireRole("instructor");
