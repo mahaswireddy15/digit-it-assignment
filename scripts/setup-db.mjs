@@ -12,18 +12,18 @@ if (!DEMO_PASSWORD || DEMO_PASSWORD.length < 8) {
 }
 
 const users = [
-  ["Asha Menon", "admin@demo.test", "admin"],
-  ["Rahul Iyer", "instructor@demo.test", "instructor"],
+  ["digit it", "admin@demo.test", "admin"],
+  ["Rupesh", "instructor@demo.test", "instructor"],
   ["Farah Sheikh", "farah@demo.test", "instructor"],
   ["Meera Pillai", "meera@demo.test", "instructor"],
-  ["Neha Kapoor", "student@demo.test", "student"],
-  ["Arjun Nair", "arjun@demo.test", "student"],
-  ["Divya Rao", "divya@demo.test", "student"],
-  ["Imran Khan", "imran@demo.test", "student"],
-  ["Kavya Reddy", "kavya@demo.test", "student"],
-  ["Mohit Jain", "mohit@demo.test", "student"],
-  ["Sara Thomas", "sara@demo.test", "student"],
-  ["Vikram Das", "vikram@demo.test", "student"],
+  ["Mahaswi", "student@demo.test", "student"],
+  ["Sai Kiran Reddy", "arjun@demo.test", "student"],
+  ["Anusha Rao", "divya@demo.test", "student"],
+  ["Harsha Vardhan", "imran@demo.test", "student"],
+  ["Sowmya Naidu", "kavya@demo.test", "student"],
+  ["Pavan Kumar", "mohit@demo.test", "student"],
+  ["Harika Chowdary", "sara@demo.test", "student"],
+  ["Venkat Rao", "vikram@demo.test", "student"],
 ];
 
 // Departments (branches) for the demo users. Courses sit under their instructor's department.
@@ -225,6 +225,7 @@ try {
       `INSERT INTO users (name, email, password_hash, role, id_number, department, semester, about)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
        ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash,
+         name = EXCLUDED.name,
          id_number = COALESCE(users.id_number, EXCLUDED.id_number),
          department = COALESCE(NULLIF(users.department, ''), EXCLUDED.department),
          semester = COALESCE(NULLIF(users.semester, ''), EXCLUDED.semester),
