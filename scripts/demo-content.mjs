@@ -22,10 +22,10 @@ export const demoContent = {
         released: true,
         results: {
           student: [1, 2, 0, 0, 1, 1],
-          arjun: [1, 2, 1, 3, 1, 0],
-          divya: [1, 0, 1, 3, 1, 3],
-          imran: [0, 2, 0, 3, 0, null],
-          kavya: [1, 2, 1, 3, 1, 1],
+          saikiran: [1, 2, 1, 3, 1, 0],
+          anusha: [1, 0, 1, 3, 1, 3],
+          harsha: [0, 2, 0, 3, 0, null],
+          sowmya: [1, 2, 1, 3, 1, 1],
         },
         instructions: "Answer every question. Each question has one correct option.",
         duration: 15,
@@ -56,7 +56,7 @@ export const demoContent = {
         duration: 10,
         passMarks: 2,
         published: true,
-        results: { arjun: [2, 1, 3, 0] },
+        results: { saikiran: [2, 1, 3, 0] },
         questions: [
           ["Loops", "easy", "What is the last value produced by range(1, 6)?", ["1", "4", "5", "6"], 2, "The end value, 6, is not included."],
           ["Loops", "medium", "What does continue do inside a loop?", ["Ends the loop", "Skips to the next round", "Restarts the loop", "Pauses the loop"], 1, "continue skips the rest of the current round."],
@@ -84,9 +84,9 @@ export const demoContent = {
         released: true,
         results: {
           student: [1, 1, 2, 0, 0, 1],
-          arjun: [1, 1, 2, 3, 1, 1],
-          divya: [0, 0, 2, 0, 1, 2],
-          sara: [1, 1, 0, 3, 1, 2],
+          saikiran: [1, 1, 2, 3, 1, 1],
+          anusha: [0, 0, 2, 0, 1, 2],
+          harika: [1, 1, 0, 3, 1, 2],
         },
         instructions: "Answer every question. Each question has one correct option.",
         duration: 20,
@@ -128,7 +128,7 @@ export const demoContent = {
     assessments: [
       {
         title: "Networking Fundamentals",
-        results: { imran: [2, 0, 1, 0], kavya: [1, 0, 0, 2] },
+        results: { harsha: [2, 0, 1, 0], sowmya: [1, 0, 0, 2] },
         instructions: "Answer every question. Each question has one correct option.",
         duration: 15,
         passMarks: 2,
@@ -186,7 +186,7 @@ export const demoContent = {
       {
         title: "Web Basics Quiz",
         released: true,
-        results: { student: [2, 1, 0, 1, 3, 0], divya: [2, 0, 0, 2, 3, 1], sara: [2, 1, 1, 1, 3, 0] },
+        results: { student: [2, 1, 0, 1, 3, 0], anusha: [2, 0, 0, 2, 3, 1], harika: [2, 1, 1, 1, 3, 0] },
         instructions: "Answer every question. Each question has one correct option.",
         duration: 15,
         passMarks: 3,
@@ -215,7 +215,7 @@ export const demoContent = {
       {
         title: "Operating Systems Quiz",
         released: true,
-        results: { arjun: [1, 2, 0, 3], imran: [1, 0, 2, 3] },
+        results: { saikiran: [1, 2, 0, 3], harsha: [1, 0, 2, 3] },
         instructions: "Answer every question. Each question has one correct option.",
         duration: 12,
         passMarks: 2,
@@ -374,8 +374,8 @@ export const demoProjects = [
     maxMarks: 20,
     submissions: [
       ["student", "https://example.com/neha/marks-calculator", "Averages and grades work. I also handle empty input.", 17, "Clear functions and good input checks. Next time, move the grade limits into one place."],
-      ["arjun", "https://example.com/arjun/marks-calculator", "", 19, "Excellent work."],
-      ["kavya", "https://example.com/kavya/marks-calculator", "I could not finish the grade part.", null, ""],
+      ["saikiran", "https://example.com/saikiran/marks-calculator", "", 19, "Excellent work."],
+      ["sowmya", "https://example.com/sowmya/marks-calculator", "I could not finish the grade part.", null, ""],
     ],
   },
   {
@@ -392,7 +392,7 @@ export const demoProjects = [
     description: "Build a one-page portfolio with HTML and CSS. It must work on phones and computers.\n\nSubmit a link to the live page or to your code.",
     dueInDays: 60,
     maxMarks: 20,
-    submissions: [["divya", "https://example.com/divya/portfolio", "Tested on my phone and laptop.", null, ""]],
+    submissions: [["anusha", "https://example.com/anusha/portfolio", "Tested on my phone and laptop.", null, ""]],
   },
   {
     course: "CS302",

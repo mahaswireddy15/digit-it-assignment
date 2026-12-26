@@ -17,13 +17,24 @@ const users = [
   ["Farah Sheikh", "farah@demo.test", "instructor"],
   ["Meera Pillai", "meera@demo.test", "instructor"],
   ["Mahaswi", "student@demo.test", "student"],
-  ["Sai Kiran Reddy", "arjun@demo.test", "student"],
-  ["Anusha Rao", "divya@demo.test", "student"],
-  ["Harsha Vardhan", "imran@demo.test", "student"],
-  ["Sowmya Naidu", "kavya@demo.test", "student"],
-  ["Pavan Kumar", "mohit@demo.test", "student"],
-  ["Harika Chowdary", "sara@demo.test", "student"],
-  ["Venkat Rao", "vikram@demo.test", "student"],
+  ["Sai Kiran Reddy", "saikiran@demo.test", "student"],
+  ["Anusha Rao", "anusha@demo.test", "student"],
+  ["Harsha Vardhan", "harsha@demo.test", "student"],
+  ["Sowmya Naidu", "sowmya@demo.test", "student"],
+  ["Pavan Kumar", "pavan@demo.test", "student"],
+  ["Harika Chowdary", "harika@demo.test", "student"],
+  ["Venkat Rao", "venkat@demo.test", "student"],
+];
+
+// Old email to new email for the renamed students. Used once, to update existing accounts.
+const RENAMED_EMAILS = [
+  ["arjun@demo.test", "saikiran@demo.test"],
+  ["divya@demo.test", "anusha@demo.test"],
+  ["imran@demo.test", "harsha@demo.test"],
+  ["kavya@demo.test", "sowmya@demo.test"],
+  ["mohit@demo.test", "pavan@demo.test"],
+  ["sara@demo.test", "harika@demo.test"],
+  ["vikram@demo.test", "venkat@demo.test"],
 ];
 
 // Departments (branches) for the demo users. Courses sit under their instructor's department.
@@ -32,13 +43,13 @@ const DEPARTMENTS = {
   "farah@demo.test": "Information Technology",
   "meera@demo.test": "Electronics and Communication",
   "student@demo.test": "Computer Science",
-  "arjun@demo.test": "Computer Science",
-  "divya@demo.test": "Information Technology",
-  "imran@demo.test": "Information Technology",
-  "kavya@demo.test": "Electronics and Communication",
-  "mohit@demo.test": "Electronics and Communication",
-  "sara@demo.test": "Mechanical Engineering",
-  "vikram@demo.test": "Mechanical Engineering",
+  "saikiran@demo.test": "Computer Science",
+  "anusha@demo.test": "Information Technology",
+  "harsha@demo.test": "Information Technology",
+  "sowmya@demo.test": "Electronics and Communication",
+  "pavan@demo.test": "Electronics and Communication",
+  "harika@demo.test": "Mechanical Engineering",
+  "venkat@demo.test": "Mechanical Engineering",
 };
 
 const courses = [
@@ -47,84 +58,84 @@ const courses = [
     title: "Python Programming",
     description: "Variables, control flow, functions and data structures in Python.",
     instructor: "instructor@demo.test",
-    students: ["student", "arjun", "divya", "imran", "kavya", "mohit"],
+    students: ["student", "saikiran", "anusha", "harsha", "sowmya", "pavan"],
   },
   {
     code: "CS201",
     title: "Database Systems",
     description: "Relational design, SQL queries, normalisation and transactions.",
     instructor: "instructor@demo.test",
-    students: ["student", "arjun", "divya", "sara"],
+    students: ["student", "saikiran", "anusha", "harika"],
   },
   {
     code: "CS202",
     title: "Computer Networks",
     description: "The OSI model, TCP/IP, addressing and routing.",
     instructor: "instructor@demo.test",
-    students: ["student", "imran", "kavya", "sara"],
+    students: ["student", "harsha", "sowmya", "harika"],
   },
   {
     code: "CS104",
     title: "Data Structures",
     description: "Arrays, linked lists, stacks, queues and trees, and how to compare them.",
     instructor: "instructor@demo.test",
-    students: ["student", "arjun", "kavya"],
+    students: ["student", "saikiran", "sowmya"],
   },
   {
     code: "CS301",
     title: "Web Development",
     description: "Building web pages with HTML, CSS and JavaScript.",
     instructor: "instructor@demo.test",
-    students: ["student", "divya", "sara", "kavya"],
+    students: ["student", "anusha", "harika", "sowmya"],
   },
   {
     code: "CS302",
     title: "Operating Systems",
     description: "Processes, scheduling, memory management and deadlocks.",
     instructor: "instructor@demo.test",
-    students: ["student", "imran", "arjun", "divya"],
+    students: ["student", "harsha", "saikiran", "anusha"],
   },
   {
     code: "CS303",
     title: "Machine Learning Basics",
     description: "Learning from data: training, testing and measuring a model.",
     instructor: "instructor@demo.test",
-    students: ["student", "sara", "imran"],
+    students: ["student", "harika", "harsha"],
   },
   {
     code: "CS102",
     title: "Discrete Mathematics",
     description: "Logic, sets, relations and counting, as used in computer science.",
     instructor: "instructor@demo.test",
-    students: ["student", "arjun", "mohit", "vikram"],
+    students: ["student", "saikiran", "pavan", "venkat"],
   },
   {
     code: "CS203",
     title: "Software Engineering",
     description: "Requirements, design, testing and teamwork when building software.",
     instructor: "instructor@demo.test",
-    students: ["student", "divya", "sara", "vikram"],
+    students: ["student", "anusha", "harika", "venkat"],
   },
   {
     code: "CS305",
     title: "Cloud Computing",
     description: "Cloud service models, virtual machines and deploying applications.",
     instructor: "instructor@demo.test",
-    students: ["student", "imran", "mohit"],
+    students: ["student", "harsha", "pavan"],
   },
   {
     code: "CS401",
     title: "Cyber Security",
     description: "Passwords, encryption, network threats and how to defend against them.",
     instructor: "instructor@demo.test",
-    students: ["student", "kavya", "vikram"],
+    students: ["student", "sowmya", "venkat"],
   },
   {
     code: "CS402",
     title: "Artificial Intelligence",
     description: "Search, reasoning and the ideas behind intelligent agents.",
     instructor: "instructor@demo.test",
-    students: ["student", "arjun", "sara", "mohit"],
+    students: ["student", "saikiran", "harika", "pavan"],
   },
 ];
 
@@ -218,6 +229,14 @@ const client = new pg.Client({ connectionString: DATABASE_URL });
 await client.connect();
 try {
   await client.query(await readFile(new URL("../db/schema.sql", import.meta.url), "utf8"));
+
+  // Students whose email did not match their name. Renaming the email keeps the account and its data.
+  for (const [oldEmail, newEmail] of RENAMED_EMAILS) {
+    await client.query(
+      "UPDATE users SET email = $2 WHERE email = $1 AND NOT EXISTS (SELECT 1 FROM users WHERE email = $2)",
+      [oldEmail, newEmail],
+    );
+  }
 
   const hash = await bcrypt.hash(DEMO_PASSWORD, 12);
   for (const [i, [name, email, role]] of users.entries()) {
