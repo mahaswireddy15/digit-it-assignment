@@ -2,7 +2,7 @@
 
 A full-stack web application for instructors to manage courses, generate AI-assisted MCQ questions, run timed assessments and quizzes, and track student performance with topic-wise analysis and personalised recommendations.
 
-**Candidate:** [Full name] · **Roll number:** [Roll number]
+**Candidate:** [pannala mahaswi reddy] · **Roll number:** [2311IT010136]
 
 Built with Next.js 16 (React, Node.js) and PostgreSQL. AI question generation uses Groq (open gpt-oss models) and Google Gemini, with keys kept on the server.
 
