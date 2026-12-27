@@ -55,7 +55,7 @@ The demo data also includes 2 more instructor accounts (Farah Sheikh, Meera Pill
 | Statistics from database records | Done | Every figure is a live query. No figures are stored by hand. |
 | Responsive design | Checked at phone width (390 px) | Navigation wraps on small screens. Tables scroll inside their box. |
 | Mobile app (student) | Built, tested in a phone-sized browser | `mobile/`. Not yet run on a real phone or emulator. |
-| Deployment | Not yet | See the deployment section below. |
+| Deployment | Deployed on Vercel | https://digit-it-assignment.vercel.app. See the deployment section below. |
 
 ## Assumptions
 
@@ -99,7 +99,9 @@ The demo data also includes 2 more instructor accounts (Farah Sheikh, Meera Pill
 
 ## Deployment
 
-Not yet deployed. To deploy, host the Next.js app on a Node.js platform, use a hosted PostgreSQL database, and set `DATABASE_URL`, `DEMO_PASSWORD`, `GROQ_API_KEY` and `AI_API_KEY` as server environment variables. Run `npm run db:setup` once against the hosted database. Keys belong only on the server.
+The web app is deployed on Vercel at https://digit-it-assignment.vercel.app. It runs as a Next.js app on a Node.js host, with a hosted PostgreSQL database. The server environment variables `DATABASE_URL`, `DEMO_PASSWORD`, `GROQ_API_KEY` and `AI_API_KEY` are set in the Vercel project settings. Run `npm run db:setup` once against the hosted database to create the tables and demo data. Keys belong only on the server.
+
+To deploy a copy elsewhere, host the Next.js app on a Node.js platform, use a hosted PostgreSQL database, and set the same variables there.
 
 ## Project layout
 
